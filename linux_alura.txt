@@ -1,0 +1,20 @@
+permissões para usuário
+sudo usermod -aG mileni devops
+sudo chmod u+xr teste1
+chmod a+x script.sh
+
+listas de controle de acesso (ACLs)
+setfacl -x u:dev_junior teste 7
+setfacl -m u:dev_junior teste 7
+getfacl teste 7
+matar processos
+ps aux |grep nano
+kill 1234
+
+AWK e SED
+
+ls -l  | awk '{print $9}' coluna 9
+ls -l  | awk '{print "Arquivo:", $9, "criado em:", $6, $7, $8}' 
+
+s/texto antigo/texto novo/g - g indica forma global
+cat log3.2.txt | sed 's/INFO/INFORMACOES/g' >> log.novo.txt
