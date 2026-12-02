@@ -18,3 +18,43 @@ ls -l  | awk '{print "Arquivo:", $9, "criado em:", $6, $7, $8}'
 
 s/texto antigo/texto novo/g - g indica forma global
 cat log3.2.txt | sed 's/INFO/INFORMACOES/g' >> log.novo.txt
+FIND E XARGS
+
+find . -name "*.txt" |  xargs chmod +x
+find . -size +100M
+
+WGET CURL
+
+wget https 
+-o = download
+curl https -requisições post
+curl +X POST /
+
+JQ
+jq . arq.json
+
+jq '.[].nome'
+
+
+jq '[.[] | {id: .id,nome: .name}] '
+
+
+LOGS
+
+tail -f /var/log/syslog
+less /var/log/syslog
+grep -c 5 "WARNIG" app.log  | awk '{prirnt $4, $5}'  | sort | uniq -c | sort -nr
+
+
+FERRAMENTAS DE RED
+ping alura.com.br -c6
+tracerout alura.com.br
+nc -vz alura.com.br 80
+
+nc -l 1234 > arquivo-alura.txt
+nc localhost 1234 < arq.txt
+nc -vz localhost  1-2223 2>&   | grep "suceeded"
+
+while true; o (printf "HTTP.....")
+
+OPENSSL
