@@ -61,3 +61,11 @@ OPENSSL
 openssl -nc -aes-256-cbc -e -in lista.enc -out lista2.txt
 openssl x509 -in certificadodigital -text noout
 
+SHELL SCRIPT
+!/bin/bash #shbang
+#autor: Mileni Lelis Ramos Sérvulo
+echo "Iniciando o script..."
+NOME="ALUNO"
+echo "Olá,$NOME!"
+##chmod +x irá dar permissao
+##./script.sh irá executa-lo
