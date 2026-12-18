@@ -1,0 +1,18 @@
+#!/bin/bash
+
+ARQUIVO_LOG="/var/log/syslog"
+TERMO="error"
+
+if [ ! -f "$ARQUIVO_LOG" ]; then
+    echo "Arquivo não encontrado: $ARQUIVO_LOG"
+    exit 1
+fi
+
+echo "Buscando por '$TERMO' em $ARQUIVO_LOG..."
+# -i ignora maiúsculas/minúsculas | -n mostra o número da linha
+grep -in "$TERMO" "$ARQUIVO_LOG"
+
+TOTAL=$(grep -ic "$TERMO" "$ARQUIVO_LOG")
+echo "-----------------------------------"
+echo "Total de ocorrências: $TOTAL"
+
