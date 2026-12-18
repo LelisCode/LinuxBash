@@ -1,0 +1,14 @@
+$CaminhoLog = "C:\caminho\para\seu\arquivo.log"
+$TermoBusca = "ERROR"
+
+if (Test-Path $CaminhoLog) {
+    $Resultados = Select-String -Path $CaminhoLog -Pattern $TermoBusca
+    
+    foreach ($Linha in $Resultados) {
+        Write-Host "[Linha $($Linha.LineNumber)] $($Linha.Line)"
+    }
+    
+    Write-Host "`nTotal encontrado: $($Resultados.Count)" -ForegroundColor Yellow
+} else {
+    Write-Host "Arquivo não encontrado." -ForegroundColor Red
+}
